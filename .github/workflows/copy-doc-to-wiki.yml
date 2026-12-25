@@ -18,7 +18,8 @@ jobs:
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v7
-      - name: Copy doc to wiki
+
+      - name: Copy Doc to Wiki
         uses: newrelic/wiki-sync-action@main
         with:
           source: doc/wiki
