@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repo
-        uses: actions/checkout@v2
+        uses: actions/checkout@v7
         with:
           token: ${{ secrets.TOKEN_FOR_WIKI }} # allows us to push back to repo
           ref: ${{ github.ref_name }}
