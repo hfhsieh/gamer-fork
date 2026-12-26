@@ -42,7 +42,7 @@ jobs:
         run: >
           git diff --exit-code doc/wiki/Runtime-Parameters-related/[Runtime-Parameters]-All.md ||
           (
-            git add doc/wiki/Runtime-Parameters-related/[Runtime-Parameters]-All.md &&
-            git commit -m "[Workflow] Update all parameters wiki page" &&
-            git push
+          git add doc/wiki/Runtime-Parameters-related/[Runtime-Parameters]-All.md &&
+          git commit -m "[Workflow] Update all parameters wiki page" &&
+          git push
           )
