@@ -69,7 +69,7 @@ jobs:
 
       - name: Upload execution report
         if: always() && steps.generate.outcome != 'skipped'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: workflow-report-updateAll
           path: report_updateAll.log

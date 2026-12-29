@@ -45,7 +45,7 @@ jobs:
         if: |
           steps.download-report.outcome == 'success' &&
           steps.find-pr.outputs.number != ''
-        uses: peter-evans/find-comment@v3
+        uses: peter-evans/find-comment@v4
         with:
           issue-number: ${{ steps.find-pr.outputs.number }}
           comment-author: 'github-actions[bot]'
@@ -61,7 +61,7 @@ jobs:
         run: |
           printf '%s' "$COMMENT_BODY" > old_comment.log
 
-          if diff old_comment.md report_updateAll.log >/dev/null; then
+          if diff old_comment.log report_updateAll.log >/dev/null; then
             echo "should_update=false" >> "$GITHUB_OUTPUT"
           else
             echo "should_update=true" >> "$GITHUB_OUTPUT"
