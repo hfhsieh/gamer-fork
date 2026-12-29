@@ -7,7 +7,7 @@ on:
       - opened
       - reopened
       - synchronize
-    paths
+    paths:
       - 'example/test_problem/Template/Input__Parameter'
       - 'src/Init/Init_Load_Parameter.cpp'
       - 'tool/wiki/sync_runtime_parameter.py'
