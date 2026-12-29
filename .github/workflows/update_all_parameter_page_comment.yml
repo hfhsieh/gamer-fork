@@ -1,6 +1,7 @@
 name: Comment for Update all parameters wiki page
 
 on:
+  workflow_dispatch:
   workflow_run:
     workflows:
       - Update all parameters wiki page
