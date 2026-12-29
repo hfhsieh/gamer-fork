@@ -68,7 +68,7 @@ jobs:
           fi
 
       - name: Create or update PR comment
-        if: steps.comment-change.outputs.should_update == 'true'
+        #if: steps.comment-change.outputs.should_update == 'true'
         uses: peter-evans/create-or-update-comment@v5
         with:
           issue-number: ${{ steps.find-pr.outputs.number }}
