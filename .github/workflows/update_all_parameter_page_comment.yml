@@ -10,25 +10,20 @@ on:
 
 permissions:
   actions: read
-  pull-requests: read
-  issues: write
+  pull-requests: write
 
 jobs:
   comment-workflow-result:
     if: github.event.workflow_run.event == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - name: Test comment permission
+      - name: Check workflow run permissions
         env:
           GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          PR_NUMBER: ${{ steps.find-pr.outputs.number }}
         run: |
           gh api \
-            --method POST \
-            "repos/$REPO/issues/$PR_NUMBER/comments" \
-            -f body="GITHUB_TOKEN permission test"
-
+            /repos/${{ github.repository }}/actions/runs/${{ github.run_id }} \
+            --jq '{event: .event, head_repository: .head_repository.full_name, head_sha: .head_sha}'
       - name: Download execution report
         uses: actions/download-artifact@v4
         with:
