@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - main_workflow
     paths:
       - 'example/test_problem/Template/Input__Parameter'
       - 'src/Init/Init_Load_Parameter.cpp'
