@@ -7,6 +7,10 @@ on:
       - opened
       - reopened
       - synchronize
+    paths
+      - 'example/test_problem/Template/Input__Parameter'
+      - 'src/Init/Init_Load_Parameter.cpp'
+      - 'tool/wiki/sync_runtime_parameter.py'
 
 permissions:
   contents: read
@@ -28,7 +32,10 @@ jobs:
             'src/Init/Init_Load_Parameter.cpp'
             'tool/wiki/sync_runtime_parameter.py'
       - name: Generate All.md
-        if: github.event_name == 'workflow_dispatch' || steps.changed-files.outputs.any_changed == 'true'
+        if: |
+          github.event_name == 'workflow_dispatch' ||
+          github.event.action != 'synchronize' ||
+          steps.changed-files.outputs.any_changed == 'true'
         shell: bash
         run: |
           cd tool/wiki
