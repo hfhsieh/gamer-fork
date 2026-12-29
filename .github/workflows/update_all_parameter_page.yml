@@ -3,6 +3,10 @@ name: Update all parameters wiki page
 on:
   workflow_dispatch:
   pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
     paths:
       - 'example/test_problem/Template/Input__Parameter'
       - 'src/Init/Init_Load_Parameter.cpp'
@@ -12,16 +16,41 @@ permissions:
   contents: read
 
 jobs:
-  dryrun-update-all-parameters-page:
+  update-all-parameters-page:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v7
       - name: Generate All.md
+        id: generate
+        shell: bash
         run: |
+          export LOGFILE="$GITHUB_WORKSPACE/log_workflow_updateAll.log"
           cd tool/wiki
-          python --version
-          python sync_runtime_parameter.py
-      - name: Verify All.md exists and is non-empty
+          python --version 1>$LOGFILE 2>&1
+          python sync_runtime_parameter.py 1>>$LOGFILE 2>&1
+      - name: Prepare execution report
+        if: always()
         run: |
-          test -s tool/wiki/[Runtime-Parameters]-All.md
+          {
+            echo '<!-- update-all-parameters-page -->'
+            echo '### update-all-parameters-page workflow'
+            echo
+            echo '- Generation: **${{ steps.generate.outcome }}**'
+            echo
+            echo '<details>'
+            echo '<summary>Execution details</summary>'
+            echo
+            echo '```text'
+            cat  log_workflow_updateAll.log
+            echo '```'
+            echo
+            echo '</details>'
+          } > workflow_report_updateAll.md
+      - name: Upload execution report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: workflow_report-AllParamMD
+          path: workflow_report_updateAll.md
+          retention-days: 1

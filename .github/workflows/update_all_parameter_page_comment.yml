@@ -1,0 +1,54 @@
+name: Comment for Update all parameters wiki page
+
+on:
+  workflow_run:
+    workflows:
+      - Update all parameters wiki page
+    types:
+      - completed
+
+permissions:
+  actions: read
+  pull-requests: read
+  issues: write
+
+jobs:
+  comment-workflow-result:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download execution report
+        uses: actions/download-artifact@v4
+        with:
+          name: workflow_report-AllParamMD
+          path: .
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      # https://infra.apache.org/github-actions-workflow-run.html
+      - name: Find associated PR
+        id: find-pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          PR=$(gh pr list -R "$REPO" --state open --search "$HEAD_SHA" \
+             --json number,headRefOid \
+             --jq ".[] | select(.headRefOid == \"$HEAD_SHA\") | .number" | head -n1)
+          echo "number=$PR" >> "$GITHUB_OUTPUT"
+      - name: Find existing PR comment
+        if: steps.find-pr.outputs.number != ''
+        id: find-comment
+        uses: peter-evans/find-comment@v3
+        with:
+          issue-number: ${{ steps.find-pr.outputs.number }}
+          comment-author: 'github-actions[bot]'
+          body-includes: '<!-- update-all-parameters-page -->'
+      - name: Create or update PR comment
+        if: steps.find-pr.outputs.number != ''
+        uses: peter-evans/create-or-update-comment@v5
+        with:
+          issue-number: ${{ steps.find-pr.outputs.number }}
+          comment-id: ${{ steps.find-comment.outputs.comment-id }}
+          edit-mode: replace
+          body-path: workflow_report_updateAll.md
