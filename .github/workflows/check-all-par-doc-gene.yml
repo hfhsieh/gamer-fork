@@ -1,8 +1,10 @@
-name: Update all parameters wiki page
+name: Check all parameters doc generation
 
 on:
   workflow_dispatch:
   pull_request:
+    branches:
+      - main
     types:
       - opened
       - reopened
@@ -16,7 +18,7 @@ permissions:
   contents: read
 
 jobs:
-  update-all-parameters-page:
+  check-all-parameters-generation:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repo
@@ -52,9 +54,10 @@ jobs:
         if: always() && steps.generate.outcome != 'skipped'
         run: |
           {
-            echo '<!-- update-all-parameters-page -->'
-            echo '### update-all-parameters-page workflow'
+            echo '<!-- check-all-parameters-doc-generation -->'
+            echo '### Check all parameters doc generation'
             echo
+            echo '- Workflow: check-all-par-doc-gene.yml'
             echo '- Generation of All.md: **${{ steps.generate.outcome }}**'
             echo
             echo '<details>'
@@ -65,12 +68,12 @@ jobs:
             echo '```'
             echo
             echo '</details>'
-          } > report_updateAll.log
+          } > report_checkAll.log
 
       - name: Upload execution report
         if: always() && steps.generate.outcome != 'skipped'
         uses: actions/upload-artifact@v7
         with:
-          name: workflow-report-updateAll
-          path: report_updateAll.log
+          name: workflow-report-checkAll
+          path: report_checkAll.log
           retention-days: 1

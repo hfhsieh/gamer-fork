@@ -16,7 +16,8 @@ jobs:
         with:
           token: ${{ secrets.TOKEN_FOR_WIKI }} # allows us to push back to repo
           ref: ${{ github.ref_name }}
-      - name: Copy Wiki to Doc
+
+      - name: Sync wiki to doc
         uses: newrelic/wiki-sync-action@main
         with:
           source: wiki

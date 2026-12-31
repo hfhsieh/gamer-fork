@@ -5,7 +5,6 @@ on:
   push:
     branches:
       - main
-      - main_workflow
     paths:
       - 'example/test_problem/Template/Input__Parameter'
       - 'src/Init/Init_Load_Parameter.cpp'
@@ -22,15 +21,18 @@ jobs:
     steps:
       - name: Checkout Repo
         uses: actions/checkout@v7
+
       - name: Generate All.md
         run: |
           cd tool/wiki
           python --version
           python sync_runtime_parameter.py
-      - name: Move Markdown file
+
+      - name: Move generated Markdown file
         run: |
           mv tool/wiki/[Runtime-Parameters]-All.md doc/wiki/Runtime-Parameters-related
-      - name: Copy Doc to Wiki
+
+      - name: Sync doc to wiki
         uses: newrelic/wiki-sync-action@main
         with:
           source: doc/wiki
